@@ -115,6 +115,13 @@ ativa o **cadeado** (HTTPS) e digita `sofae.com.br`. Mesmo caminho usado pelo Zu
 - **Pendente:** confirmar com o autor do MSX se o uso comercial é permitido; reinstalar o MSX pode
   gerar novo período de teste quando a TV não informa um identificador fixo.
 
+## Login do painel e das TVs (verificado 28/11)
+
+- O backend **não usa `JWT_SECRET`**: o login do painel é token aleatório em memória (`_active_tokens` em `main.py`).
+  Reiniciar o backend derruba as sessões do painel, não os apps.
+- O token das TVs com login (app LG) é HMAC em `tv_session.py`: usa `TV_TOKEN_SECRET`; sem ela, deriva de
+  `DATABASE_URL` + `ADMIN_PASSWORD`. Trocar a senha do banco ou do admin derruba essas TVs → criar `TV_TOKEN_SECRET` fixo antes.
+
 ## Lojas
 
 Ver [[sistemas/lojas-de-apps]].
@@ -132,6 +139,6 @@ Ver [[sistemas/lojas-de-apps]].
 - [ ] Microsoft Store (MSIX assinado) para a versão Windows
 - [x] Status de comerciante declarado no Play Console
 - [ ] Separar o `applicationId` do APK direto (hoje igual ao da loja) — ver [[decisoes/2026-11-16-sofae-lojas-gratuito]]
-- [ ] Repositório público `Jacao010706/sofae-tmp` (criado no dia 14 para passar arquivo) — apagar
+- [x] Repositório público `Jacao010706/sofae-tmp`: decidido **manter** (28/11). Só tem `js/player.js` antigo, sem segredos; nada usa.
 - [ ] Mesclar as melhorias da `sofae-windows` na `main` (com teste por marca)
 - [ ] Aba Jogos com placar depende da API-Football voltar — ver [[sistemas/apifootball-relay]]

@@ -62,7 +62,7 @@ comandos.
 
 ## Pendências abertas
 
-### Segurança
+### Segurança (SGM Trensurb — não é do Sofae)
 - [ ] `JWT_SECRET` está com o valor literal `change_me_in_production`
 - [ ] Rotacionar senha do Postgres, `admin2@sgm.com` e chave `sb_secret_`
 
@@ -93,7 +93,7 @@ comandos.
 - [x] API-Football: conta nova ativa, aba Jogos funcionando (19/11)
 - [ ] Trocar o botão "Baixar o app" da web pelos links das lojas
 - [ ] Microsoft Store para o Sofae Windows
-- [ ] Apagar o repositório público `sofae-tmp`
+- [x] `sofae-tmp`: decidido manter (28/11); só tem uma cópia antiga do `player.js`, sem segredos
 - [ ] Levar as melhorias da `sofae-windows` para a `main`
 
 ### Módulos ainda não mapeados
