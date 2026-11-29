@@ -122,6 +122,17 @@ ativa o **cadeado** (HTTPS) e digita `sofae.com.br`. Mesmo caminho usado pelo Zu
 - O token das TVs com login (app LG) é HMAC em `tv_session.py`: usa `TV_TOKEN_SECRET`; sem ela, deriva de
   `DATABASE_URL` + `ADMIN_PASSWORD`. Trocar a senha do banco ou do admin derruba essas TVs → criar `TV_TOKEN_SECRET` fixo antes.
 
+## DNS próprio do revendedor (no ar em 28/11)
+
+- Painel da revenda → **Meu DNS**: campo `http(s)://host[:porta]`, botões "Aplicar aos meus clientes atuais"
+  e "Voltar ao DNS do fornecedor". Admin vê a coluna "DNS próprio" em Revendedores.
+- Backend: `Reseller.custom_dns`; `PATCH /resellers/me/dns`, `POST .../dns/aplicar`, `POST .../dns/restaurar`.
+  Cliente criado por painel externo sai com o DNS da revenda (herda da revenda de cima; **nunca do admin**).
+  Só mexe em listas de clientes de painel externo; listas cadastradas à mão ficam como estão.
+- O app, o painel e o MSX já aceitavam qualquer servidor: o DNS precisa apontar (A/CNAME, sem proxy Cloudflare)
+  para o fornecedor, e o fornecedor precisa liberar o domínio.
+- Merges: backend `51574b3`, painel `9a21170`.
+
 ## Lojas
 
 Ver [[sistemas/lojas-de-apps]].
@@ -131,6 +142,9 @@ Ver [[sistemas/lojas-de-apps]].
 - [x] Amazon Appstore no ar (versão 1011, aprovada 25/11): https://www.amazon.com/dp/B0HRJ7X68T
 - [ ] Google Play: revisão do Android TV + AAB 1009; depois enviar o 1011
 - [ ] Media Station X: resposta do autor sobre uso comercial
+- [x] DNS próprio do revendedor (28/11)
+- [ ] Separar login de admin e de revendedor no mesmo navegador (prompt pronto)
+- [ ] Decidir: `applicationId` próprio para o APK do site (quem usa o APK do site teria que reinstalar)
 - [ ] Vega OS (Fire TV Stick 4K Select): parado; plano é Ubuntu no HD externo de 500 GB do outro PC para rodar o simulador do Vega SDK
 - [ ] Depois de aprovado: trocar `APP_DOWNLOAD_URL` da web pelos links das lojas
 - [x] Página de download do Sofae (19/11): `simanplay-iptv-admin-panel.vercel.app/baixar.html?brand=Sofae&cor=ff8a1a`
