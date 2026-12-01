@@ -143,7 +143,8 @@ Ver [[sistemas/lojas-de-apps]].
 - [ ] Google Play: revisão do Android TV + AAB 1009; depois enviar o 1011
 - [ ] Media Station X: resposta do autor sobre uso comercial
 - [x] DNS próprio do revendedor (28/11)
-- [ ] Separar login de admin e de revendedor no mesmo navegador (prompt pronto)
+- [x] Sessões de admin e revenda separadas no mesmo navegador (merge `11d98ed`, 30/11): token escolhido por área em `getToken()` (lib/api.ts); "Entrar como @slug" na visão do admin. Antes, a visão do admin podia mostrar dados de outra revenda (id/token velho no navegador) — o backend sempre filtrou certo para o revendedor logado.
+- [ ] Painel usável no celular (tabelas cortam os botões) — branch `painel-celular`
 - [ ] Decidir: `applicationId` próprio para o APK do site (quem usa o APK do site teria que reinstalar)
 - [ ] Vega OS (Fire TV Stick 4K Select): parado; plano é Ubuntu no HD externo de 500 GB do outro PC para rodar o simulador do Vega SDK
 - [ ] Depois de aprovado: trocar `APP_DOWNLOAD_URL` da web pelos links das lojas
