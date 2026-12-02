@@ -48,6 +48,7 @@ tags: [sofae, sistemas]
 - PrimeTV 1.0.100 enviado 01/10; a nosso pedido, recusado no Pretest em 12/10.
 - **Sofae 1.1.0** (`com.sofae.app`) enviado **19/10** → "QA Processing", sem nenhum QA ("Last QA: -").
   Em 26/11 aberta pergunta no 1:1 Q&A (*App QA Schedule Check/Hold Request*). Resposta chega por e-mail.
+  **Resposta da LG (27/11):** app em **Function Testing**; atraso pela fila grande de apps; nenhuma ação necessária.
 - Com o app em QA não dá para abrir nem editar (botão Edit pode cancelar o envio).
 - **Conta de teste da LG:** cliente `lgteste` no painel de **admin** (não na revenda sofae), playlist
   "LG teste (conteúdo livre)" → `.../demo-xtream`; vence 05/01/2027. **Não trocar a senha** (a LG tem a de outubro).
