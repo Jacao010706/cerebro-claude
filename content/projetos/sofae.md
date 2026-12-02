@@ -152,7 +152,12 @@ Ver [[sistemas/lojas-de-apps]].
     (confere sha256 + certificado), depois oferece remover o antigo. Licença igual (ANDROID_ID depende da chave, não do pacote).
   - **Nunca** levar o código de migração para a branch `sofae-loja` (a loja mandaria cliente instalar APK por fora).
   - Gerar nova ponte: `POST /resellers/7/whitelabel/gerar-ponte` (admin) ou `gh workflow run build_apk.yml` com application_id=com.sofae.app e ponte=true.
-- [ ] Testar a ponte num aparelho com o APK antigo (ex.: `apk-sofae-146`)
+- [ ] **Ponte PAUSADA em 02/12** (`ponte_version_code = NULL` no white_label 7, direto no Postgres da Railway).
+  Motivo: no celular do Jacques o app novo abriu com outro MAC — o app antigo tinha herdado, por backup do Android,
+  a licença do Sofae da Play (mesmo pacote com.sofae.app). Correção em andamento: branch `migrar-licenca`
+  (a ponte passa device_code+chave ao app novo; `/license/adotar`; backup desligado para a licença).
+  Reativar só depois do teste: gerar ponte nova (grava os campos sozinha) ou `UPDATE white_labels SET ponte_version_code = 154 WHERE reseller_id = 7;`
+- [ ] Capas menores (feitas só na `sofae-loja`) levar para a `main` do app (APK do site/TV/Fire Stick) — branch `layout-capas`
 - [ ] Vega OS (Fire TV Stick 4K Select): parado; plano é Ubuntu no HD externo de 500 GB do outro PC para rodar o simulador do Vega SDK
 - [ ] Depois de aprovado: trocar `APP_DOWNLOAD_URL` da web pelos links das lojas
 - [x] Página de download do Sofae (19/11): `simanplay-iptv-admin-panel.vercel.app/baixar.html?brand=Sofae&cor=ff8a1a`
