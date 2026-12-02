@@ -144,7 +144,7 @@ Ver [[sistemas/lojas-de-apps]].
 - [ ] Media Station X: resposta do autor sobre uso comercial
 - [x] DNS próprio do revendedor (28/11)
 - [x] Sessões de admin e revenda separadas no mesmo navegador (merge `11d98ed`, 30/11): token escolhido por área em `getToken()` (lib/api.ts); "Entrar como @slug" na visão do admin. Antes, a visão do admin podia mostrar dados de outra revenda (id/token velho no navegador) — o backend sempre filtrou certo para o revendedor logado.
-- [ ] Painel usável no celular (tabelas cortam os botões) — branch `painel-celular`
+- [x] Painel usável no celular (merge `8328329`, 02/12): `app/components/TabelaResponsiva.tsx` (tabela vira cartão abaixo de 640px, ações no fim do cartão), menu em gaveta abaixo de 768px. Telas novas com tabela: usar `<TabelaResponsiva>`.
 - [ ] Decidir: `applicationId` próprio para o APK do site (quem usa o APK do site teria que reinstalar)
 - [ ] Vega OS (Fire TV Stick 4K Select): parado; plano é Ubuntu no HD externo de 500 GB do outro PC para rodar o simulador do Vega SDK
 - [ ] Depois de aprovado: trocar `APP_DOWNLOAD_URL` da web pelos links das lojas
