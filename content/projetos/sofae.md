@@ -145,7 +145,14 @@ Ver [[sistemas/lojas-de-apps]].
 - [x] DNS próprio do revendedor (28/11)
 - [x] Sessões de admin e revenda separadas no mesmo navegador (merge `11d98ed`, 30/11): token escolhido por área em `getToken()` (lib/api.ts); "Entrar como @slug" na visão do admin. Antes, a visão do admin podia mostrar dados de outra revenda (id/token velho no navegador) — o backend sempre filtrou certo para o revendedor logado.
 - [x] Painel usável no celular (merge `8328329`, 02/12): `app/components/TabelaResponsiva.tsx` (tabela vira cartão abaixo de 640px, ações no fim do cartão), menu em gaveta abaixo de 768px. Telas novas com tabela: usar `<TabelaResponsiva>`.
-- [ ] Decidir: `applicationId` próprio para o APK do site (quem usa o APK do site teria que reinstalar)
+- [x] APK do site com id próprio **`com.sofae.tv`** (02/12). Lojas continuam `com.sofae.app`.
+  - Backend: `app_id.MIGRACOES_ID` (7: com.sofae.app→com.sofae.tv), `white_labels.application_id_anterior`, merge `2c194fd`.
+  - **Ponte**: APK `com.sofae.app` build 154 (`apk-sofae-154`, campos `ponte_*`, merge backend `9649fdc`) entregue pelo atualizador
+    a quem tem o APK antigo; o app (merge `8ebd0c8`, branch `aviso-migracao`) mostra "O Sofae mudou! Instalar" e baixa o `com.sofae.tv`
+    (confere sha256 + certificado), depois oferece remover o antigo. Licença igual (ANDROID_ID depende da chave, não do pacote).
+  - **Nunca** levar o código de migração para a branch `sofae-loja` (a loja mandaria cliente instalar APK por fora).
+  - Gerar nova ponte: `POST /resellers/7/whitelabel/gerar-ponte` (admin) ou `gh workflow run build_apk.yml` com application_id=com.sofae.app e ponte=true.
+- [ ] Testar a ponte num aparelho com o APK antigo (ex.: `apk-sofae-146`)
 - [ ] Vega OS (Fire TV Stick 4K Select): parado; plano é Ubuntu no HD externo de 500 GB do outro PC para rodar o simulador do Vega SDK
 - [ ] Depois de aprovado: trocar `APP_DOWNLOAD_URL` da web pelos links das lojas
 - [x] Página de download do Sofae (19/11): `simanplay-iptv-admin-panel.vercel.app/baixar.html?brand=Sofae&cor=ff8a1a`
